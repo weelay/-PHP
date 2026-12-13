@@ -1,0 +1,34 @@
+<?php
+class MathHelper {
+    public static float $pi = 3.14159;
+
+    public static function add(float $a, float $b): float {
+        return $a + $b;
+    }
+
+    public static function subtract(float $a, float $b): float {
+        return $a - $b;
+    }
+
+    public static function multiply(float $a, float $b): float {
+        return $a * $b;
+    }
+
+    public static function divide(float $a, float $b): float {
+        if ($b == 0) {
+            throw new DivisionByZeroError("Деление на ноль");
+        }
+        return $a / $b;
+    }
+
+    public static function circleArea(float $r): float {
+        return self::$pi * $r * $r;
+    }
+}
+
+echo "Сложение: " . MathHelper::add(10, 5) . PHP_EOL;
+echo "Вычитание: " . MathHelper::subtract(10, 5) . PHP_EOL;
+echo "Умножение: " . MathHelper::multiply(10, 5) . PHP_EOL;
+echo "Деление: " . MathHelper::divide(10, 5) . PHP_EOL;
+echo "Площадь круга: " . round(MathHelper::circleArea(2), 2) . PHP_EOL;
+?>
